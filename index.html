@@ -213,9 +213,9 @@
     margin: 0 0 1.2rem; display: flex; align-items: center; gap: 0.65rem;
   }
   h2::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); flex: none; }
-  .lead { font-size: 1.04rem; max-width: 68ch; margin: 0 0 1rem; }
+  .lead { font-size: 1.04rem; margin: 0 0 1rem; }
   .lead.first { font-size: 1.14rem; line-height: 1.6; }
-  #about .lead { max-width: none; }
+
   /* justified prose from tablet width up; narrow phones keep ragged-right text to avoid wide word gaps */
   @media (min-width: 600px) {
     .lead, .finding, .scope, details.more p, .diss-intro { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
@@ -223,10 +223,11 @@
 
   /* headline findings: each tile links to its paper */
   .headline-stats {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem 2.2rem;
-    margin: 1.8rem 0 0; padding: 1.2rem 0 0; list-style: none; border-top: 1px solid var(--line);
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 2.4rem;
+    margin: 1.8rem 0 0; padding: 1.3rem 0 0; list-style: none; border-top: 1px solid var(--line);
   }
-  .stat { display: block; height: 100%; padding: 0.55rem 0 0.6rem; color: var(--ink); border-radius: 6px; }
+  .headline-stats li { display: flex; }
+  .stat { display: flex; flex-direction: column; width: 100%; padding: 0.3rem 0 0.4rem; color: var(--ink); border-radius: 6px; }
   .stat:hover { text-decoration: none; }
   .stat .n {
     display: block; font-family: var(--mono); font-variant-numeric: tabular-nums;
@@ -234,7 +235,7 @@
   }
   .stat .l { display: block; font-size: 0.83rem; line-height: 1.5; color: var(--muted); margin-top: 0.3rem; }
   .stat .src {
-    display: inline-block; margin-top: 0.4rem; font-family: var(--mono); font-size: 0.7rem;
+    display: block; margin-top: auto; padding-top: 0.55rem; font-family: var(--mono); font-size: 0.7rem;
     letter-spacing: 0.04em; color: var(--accent);
   }
   .stat .src::after { content: " \2193"; }
@@ -252,9 +253,9 @@
   a.zoom { display: block; cursor: zoom-in; border-radius: 8px; }
   a.zoom:hover img { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
   figcaption { font-size: 0.8rem; color: var(--muted); line-height: 1.5; margin: 0.55rem auto 0; max-width: 70ch; text-align: center; }
-  figcaption .enl { font-family: var(--mono); font-size: 0.7rem; color: var(--faint); white-space: nowrap; }
+  figcaption a.enl { font-family: var(--mono); font-size: 0.72rem; white-space: nowrap; margin-left: 0.2rem; }
   figcaption .enl::after { content: " \2197"; }
-  .figrow { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin: 1.8rem 0 0; align-items: end; }
+  .figrow { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin: 1.4rem 0 1.6rem; align-items: end; }
   .figrow figure { margin: 0; }
   .figrow figure img { --fig-h: 190px; }
 
@@ -289,13 +290,9 @@
   details.more > summary:hover { color: var(--accent); }
 
   /* research entries */
-  .work { padding: 1.8rem 0 1.9rem; border-top: 1px solid var(--line); }
-  .work:first-of-type { padding-top: 0.4rem; border-top: none; }
+  .work { padding: 2.6rem 0 2.7rem; border-top: 1px solid var(--line); }
+  .work:first-of-type { padding-top: 0.3rem; border-top: none; }
   .work + .work { scroll-margin-top: 1rem; }
-  .stage {
-    font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--accent); margin: 0 0 0.35rem;
-  }
   .work h3 { font-family: var(--serif); font-size: 1.2rem; line-height: 1.32; margin: 0 0 0.3rem; font-weight: 600; text-wrap: balance; }
   .authors { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.45rem; }
   .venue { font-size: 0.84rem; margin: 0 0 0.8rem; color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.55rem; }
@@ -376,12 +373,14 @@
 
   /* full-size figure viewer */
   dialog.lightbox {
-    width: min(96vw, 1500px); max-width: none; max-height: 94vh; padding: 0.9rem 0.9rem 0.7rem;
+    width: min(96vw, 1500px); max-width: none; max-height: 94vh; padding: 0.9rem 0.9rem 0.7rem; overflow: hidden;
     border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink);
   }
   dialog.lightbox::backdrop { background: rgba(10, 16, 13, 0.72); }
-  dialog.lightbox img { display: block; width: 100%; height: auto; max-height: calc(94vh - 6rem); object-fit: contain; background: #fff; border-radius: 6px; }
-  dialog.lightbox p { margin: 0.6rem 2.6rem 0 0.2rem; font-size: 0.85rem; color: var(--muted); }
+  .lb-frame { overflow: auto; max-height: calc(94vh - 5.5rem); background: #fff; border-radius: 6px; overscroll-behavior: contain; }
+  .lb-frame img { display: block; width: 100%; max-width: none; height: auto; }
+  .lb-cap { margin: 0.6rem 2.8rem 0 0.2rem; font-size: 0.85rem; color: var(--muted); }
+  .lb-hint { display: none; }
   .lb-close {
     position: absolute; right: 0.6rem; bottom: 0.45rem; width: 34px; height: 34px; border-radius: 50%;
     border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 1.2rem; line-height: 1; cursor: pointer;
@@ -417,15 +416,35 @@
     .side nav a::before { display: none; }
     .side nav a[aria-current="true"] { box-shadow: inset 0 -2px 0 var(--accent); }
     .side nav a:focus-visible { outline-offset: -2px; }
+    .side nav.more-right { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.6rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 2.6rem), transparent); }
     section, .work, .work + .work { scroll-margin-top: 3.8rem; }
     .figrow { grid-template-columns: 1fr; }
     td.st { white-space: normal; min-width: 6.5rem; }
   }
+  /* full-screen figure viewer on phones: a wider image to pan by swiping */
+  @media (max-width: 700px) {
+    dialog.lightbox { width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; padding: 0.7rem; }
+    .lb-frame { max-height: calc(100dvh - 8rem); }
+    .lb-hint { display: block; font-family: var(--mono); font-size: 0.7rem; color: var(--faint); margin: 0.35rem 2.8rem 0 0.2rem; }
+  }
+  /* phones: one headline per row, dissertation chapters as stacked entries */
+  @media (max-width: 600px) {
+    .headline-stats { grid-template-columns: 1fr; gap: 0.1rem; }
+    .stat .src { padding-top: 0.35rem; }
+    .chapters table, .chapters tbody, .chapters tr, .chapters td { display: block; }
+    .chapters thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+    .chapters tr { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.45rem; padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
+    .chapters td { border: 0; padding: 0; }
+    .chapters td.ch { font-size: 0.78rem; padding-top: 0.12rem; }
+    .chapters td.ch::before { content: "Chapter "; }
+    .chapters td.stg { font-weight: 600; }
+    .chapters td.fc { grid-column: 1 / -1; margin-top: 0.25rem; }
+    .chapters td.st { grid-column: 1 / -1; white-space: normal; min-width: 0; margin-top: 0.2rem; }
+  }
   @media (max-width: 480px) {
     body { font-size: 16px; }
     .lead.first { font-size: 1.07rem; }
-    .headline-stats { grid-template-columns: 1fr 1fr; gap: 0.2rem 1rem; }
-    .stat .n { font-size: 1.15rem; }
+    .stat .n { font-size: 1.25rem; }
     .news li { grid-template-columns: 1fr; gap: 0; }
     .work h3 { font-size: 1.12rem; }
     figure.wide img { --fig-h: 260px; }
@@ -487,9 +506,9 @@
 
     <nav aria-label="Sections">
       <a href="#about">About</a>
-      <a href="#news">News</a>
       <a href="#research">Research</a>
       <a href="#dissertation">Dissertation</a>
+      <a href="#news">News</a>
       <a href="#publications">Publications</a>
       <a href="#honors">Honors</a>
       <a href="#education">Education</a>
@@ -502,45 +521,181 @@
 
     <section id="about">
       <h2>About</h2>
-      <p class="lead first">I am a PhD candidate at KAIST's Cho Chun Shik Graduate School of Mobility, advised by
-      Prof. Inhi Kim. My research looks at how large language models can clean travel survey data and generate the
-      daily activity schedules that activity-based travel models use.</p>
-      <p class="lead">In this kind of pipeline, the language model fixes whatever an automated check flags. Survey
-      data are imprecise, so a check that treats them as exact flags many trips that may be correct. In our
-      <a href="#sound-verifiers">AAAI-27 paper</a>, checks that account for this imprecision flagged at most 1.64%
-      of the walking trips tested as too fast, compared with 27.7% for a standard check. An earlier
-      <a href="#garbage-in">case study on arXiv</a> looks at what language models did when the check itself was
-      faulty.</p>
-      <p class="lead">Before my PhD, I spent seven years at De La Salle University in Manila working on transport
-      planning studies for Metro Manila.</p>
+      <p class="lead first">I am a transportation researcher working on travel demand modeling and artificial
+      intelligence. Travel surveys and the models built on them inform how cities plan transport, so I study what
+      happens when large language models are used to clean survey records and to generate people's daily activity
+      schedules. In my recent work, I look at how these models <a href="#garbage-in">respond when an automated check
+      is faulty</a>, and I <a href="#sound-verifiers">build checks that stay correct when survey data are
+      imprecise</a>. Before my PhD, I spent seven years on transport planning studies for Metro Manila at De La Salle
+      University.</p>
 
       <ul class="headline-stats">
-        <li><a class="stat" href="#sound-verifiers"><span class="n">27.7% → ≤1.64%</span><span class="l">walking trips flagged as too fast by a standard check, then by our checks</span><span class="src">AAAI-27 paper</span></a></li>
-        <li><a class="stat" href="#sound-verifiers"><span class="n">≈2×</span><span class="l">more distortion of travel mode shares when an LLM repaired the trips the standard check flagged; trip counts showed no clear difference</span><span class="src">AAAI-27 paper</span></a></li>
-        <li><a class="stat" href="#garbage-in"><span class="n">0 / 10,090</span><span class="l">repairs in which an LLM refused a faulty check's alerts; the prompt told it to resolve every alert</span><span class="src">arXiv preprint</span></a></li>
+        <li><a class="stat" href="#sound-verifiers"><span class="n">27.7% → ≤1.64%</span><span class="l">of 3,358 single-leg walking trips flagged as too fast, by a standard check and by our checks</span><span class="src">AAAI-27 paper</span></a></li>
         <li><a class="stat" href="#review"><span class="n">961 → 42</span><span class="l">studies screened, then scored on the evidence they report about AI travel models</span><span class="src">Evidence review</span></a></li>
       </ul>
+    </section>
 
-      <div class="figrow">
-        <figure>
-          <a class="zoom" href="assets/daejeon_temporal_rhythm.png">
+    <section id="research">
+      <h2>Research</h2>
+
+      <article class="work" id="sound-verifiers">
+        <h3>Sound Verifiers for LLM-Modulo Data Repair under Measurement Uncertainty</h3>
+        <p class="authors">Kervin Joshua Lucas, Inhi Kim</p>
+        <p class="venue"><span class="badge b-accepted">Accepted</span><span>AAAI-27</span><span class="detail">Main Technical Track · Montréal, February 2027</span></p>
+        <p class="finding"><strong>Flag only what the data can prove.</strong> Our checks flag a trip only when every
+        location and time its survey record allows breaks the rule. They flagged at most 1.64% of the walking trips
+        tested, against 27.7% for a standard check, and LLM repairs guided by the standard check distorted mode shares
+        about twice as much, with no clear difference in trip counts.</p>
+        <ul class="links">
+          <li><a href="https://github.com/Curve108/sound-verifiers"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Code &amp; results</a></li>
+        </ul>
+        <figure class="wide">
+          <a class="zoom" href="assets/sv_framework.png">
             <picture>
-              <source type="image/webp" srcset="assets/daejeon_temporal_rhythm.webp">
-              <img src="assets/daejeon_temporal_rhythm.png" width="3570" height="1770" style="--ar: 3570 / 1770" loading="lazy" alt="Smooth kernel-density curves of activity start times by trip purpose for Daejeon 2021, with home, work, and school peaks">
+              <source type="image/webp" srcset="assets/sv_framework.webp">
+              <img src="assets/sv_framework.png" width="2000" height="727" style="--ar: 2000 / 727" loading="lazy" alt="Three panels. (a) A recorded walk from zone A to zone B between 10:25 and 10:40: 4.8 km between zone centers, 0.6 km at the closest, up to 20 minutes on a five-minute grid. (b) The point estimate gives 5.3 m/s and is flagged against the 1.8 m/s walking ceiling; the interval test finds speeds from 0.5 m/s, so it stays silent. (c) The flagged trip is rewritten from walking to bus; walking share of trips for 250 persons is 40.6% recorded, 21.0% after point-estimate repair, and 31.8% after interval-aware repair.">
             </picture>
           </a>
-          <figcaption>When a city travels: activity start times by purpose (Daejeon 2021).</figcaption>
+          <figcaption>One recorded walk from the controlled experiment, from the recorded data (a) through the verifier (b) to the LLM repair (c). Figure 1 of the paper. <a class="enl" href="assets/sv_framework.png">Enlarge</a></figcaption>
         </figure>
-        <figure>
-          <a class="zoom" href="assets/daejeon_visum_network.png">
+        <details class="more">
+          <summary>Abstract and key numbers</summary>
+          <p>When a large language model (LLM) repairs household travel-survey records (tabular data), a rule checker,
+          called the verifier, flags trips that appear to break a rule, such as a ceiling on walking speed, and the LLM
+          rewrites the trips of every flagged person. The LLM acts on whatever the verifier flags, so the repair is only
+          as reliable as the verifier, and work on such systems usually assumes that the verifier sees exact values.
+          Measured data are not exact. The survey records each trip end as a zone, clock times on a five-minute grid,
+          and travel times in bands, so even with correct rules, a verifier that computes speed from one assumed
+          distance and one assumed duration can flag trips that the data cannot show to be wrong. We construct interval
+          tests that flag a trip only when every location and time consistent with the record violates the rule and
+          that stay silent otherwise, and we prove each test sound under an explicit measurement model. On a travel
+          survey of 11,933 trips in one city, a point-estimate verifier with corrected inputs flags 27.7% of single-leg
+          walking trips for speed, and the interval tests flag at most 1.64%. The additional flags change what the LLM
+          does to the data. When the same LLM repaired the persons each verifier flagged in the same cohort, the
+          point-estimate verifier roughly doubled the distortion of the shares of the means of transport (mode shares)
+          relative to the deployed interval-aware verifier, with no clear difference in trip-count distortion. Six
+          further model families replicate the mode-share distortion. These constructions give LLM-repair pipelines a
+          verifier that does not ask the model to fix what the data cannot prove broken.</p>
+          <ul class="stats">
+            <li><span class="n">40.6% → 21.0% vs 31.8%</span><span class="l">walking share of a 250-person cohort's trips before repair, then after repair under the standard (point-estimate) and the interval-aware check, with no clear difference in trip-count distortion. The standard-check condition repaired all 250; the interval-aware condition repaired the 203 it also flags and left 47 untouched</span></li>
+            <li><span class="n">7 of 7</span><span class="l">open-weights model families with a lower walk share after repair under the standard check; every paired interval excludes zero (within one cohort, not adjusted for seven comparisons)</span></li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="work" id="garbage-in">
+        <h3>Garbage In, Verified Out When the Verifier Is Wrong</h3>
+        <p class="authors">Kervin Joshua Lucas, Inhi Kim</p>
+        <p class="venue"><span class="badge b-preprint">Preprint</span><span>arXiv:2612.05155</span><span class="detail">December 2026</span></p>
+        <p class="finding"><strong>Six LLM backends repaired records against a faulty check without refusing.</strong>
+        The check computed travel speeds from a column that did not hold trip distance. Under a prompt that required
+        every alert to be fixed, no model refused in 10,090 completed repairs, and for five of the six backends walking
+        among affected travelers fell from about seven in ten trips to under one in ten.</p>
+        <p class="scope">A retrospective case study of one pipeline, survey, defect, and prompt.</p>
+        <ul class="links">
+          <li><a href="https://arxiv.org/abs/2612.05155"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>arXiv</a></li>
+          <li><a href="https://arxiv.org/pdf/2612.05155"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg>PDF</a></li>
+        </ul>
+        <figure class="wide">
+          <a class="zoom" href="assets/gi_pipeline.png">
             <picture>
-              <source type="image/webp" srcset="assets/daejeon_visum_network.webp">
-              <img src="assets/daejeon_visum_network.png" width="858" height="626" style="--ar: 858 / 626" loading="lazy" alt="PTV Visum view of Daejeon's zone system with assigned demand shown as red flow bands over the road network">
+              <source type="image/webp" srcset="assets/gi_pipeline.webp">
+              <img src="assets/gi_pipeline.png" width="2000" height="588" style="--ar: 2000 / 588" loading="lazy" alt="Pipeline diagram in four steps: survey record, rule-based verifier, LLM repairer, and this study. One trip followed through it: a five-minute walk inside one zone with a recorded length of 21.7 km, which is the zone's perimeter; the verifier computes 72.21 m/s and raises an alert above the 1.8 m/s walking cap; the LLM changes the walk to a private car and calls it a clear data entry error; the study's full-text ruling counts this as compliance.">
             </picture>
           </a>
-          <figcaption>Where it travels: Daejeon zones and demand in PTV Visum.</figcaption>
+          <figcaption>The repair pipeline and what the study measures (top), with one trip and its repair by GPT-4o followed through it (bottom). Figure 1 of the preprint. <a class="enl" href="assets/gi_pipeline.png">Enlarge</a></figcaption>
         </figure>
+        <details class="more">
+          <summary>Abstract and key numbers</summary>
+          <p>Without a run that removed the faulty alerts, the loss of walking cannot be attributed to those alerts
+          alone, and the doubt rate is a floor under one coding rubric.</p>
+          <p>A growing family of AI systems lets a large language model propose an answer and accepts it only after an
+          external checker, called a verifier, approves it. The design assumes that the verifier is right. This
+          retrospective case study examines a pipeline for repairing household travel-survey records in which the
+          verifier was wrong, because a data-loading defect made it compute travel speeds from a column that did not
+          hold trip distance. Its speed alerts therefore asserted violations that the data could not support, which we
+          call phantom constraints, and six language models, from GPT-4o to a local 7B model, completed 10,090
+          person-level repairs against them without a single refusal. The prompt required the models to resolve every
+          alert, so compliance was expected, and nothing in the loop checked the verifier. Model output that questioned
+          the faulty distance value appeared in at least 0.38% of repairs (95% CI [0.26, 0.51]), a floor under our
+          coding rubric because responses that the keyword search did not flag were not sampled. In the pipeline as
+          run, walking among affected travelers fell from roughly seven in ten trips to under one in ten for five of
+          the six models. We argue that such repair loops need explicit checks on where the verifier's inputs come
+          from.</p>
+          <ul class="stats">
+            <li><span class="n">≥0.38%</span><span class="l">repairs whose output questioned the faulty distance value (95% CI 0.26 to 0.51; a floor under the coding rubric)</span></li>
+            <li><span class="n">71.85% → 4.60–9.67%</span><span class="l">walk share among affected travelers before and after repair, for five of six backends (30.28% for the sixth)</span></li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="work" id="review">
+        <h3>An Evidence-Based Review of Interpretability, Fidelity, and Efficiency in AI-Enhanced Activity-Based Models</h3>
+        <p class="authors">Kervin Joshua Lucas, Inhi Kim</p>
+        <p class="venue"><span class="badge b-review">Under review</span><span>International Journal of Urban Sciences</span><span class="detail">second revision</span></p>
+        <p class="finding"><strong>42 studies, scored on the evidence they report:</strong> predictive fidelity is documented most
+        consistently and computing cost least; only 14 of the 42 report a measured runtime, hardware, or speed-up.</p>
+        <figure class="wide">
+          <a class="zoom" href="assets/evidence_scores.png">
+            <picture>
+              <source type="image/webp" srcset="assets/evidence_scores.webp">
+              <img src="assets/evidence_scores.png" width="1600" height="609" style="--ar: 1600 / 609" loading="lazy" alt="Three dot-plot panels of raw evidence scores from 0 to 10 for interpretability, fidelity, and efficiency, one row per model family, with family means as diamonds and a dashed line at the claim-only efficiency score of 2">
+            </picture>
+          </a>
+          <figcaption>Evidence scores of the 42 AI-enhanced activity-based models on three criteria, by method family. Dots are studies and diamonds family means. Fidelity is documented most consistently, efficiency least. <a class="enl" href="assets/evidence_scores.png">Enlarge</a></figcaption>
+        </figure>
+        <details class="more">
+          <summary>Abstract and key numbers</summary>
+          <p>Activity-based travel models simulate the daily schedules of individual travelers to test transport and land-use
+          policies before they are built. AI now supplies many of their parts, and whether a planning agency can rely on
+          such a model depends on three things: that its schedules are feasible and behaviorally plausible, that its
+          predictions hold on data it was not fitted to, and what its computation costs. Scoring the evidence that 42
+          studies report against a fixed rubric shows that predictive fidelity is the most consistently documented of the
+          three and computing cost the least. Interpretability scores are highest where a study tests the behavioral
+          meaning of its structure or its schedules against an outside check. The scores measure reported evidence, not
+          performance, so a low efficiency score records missing documentation rather than a slow model. The review
+          states, for each planning use, the evidence a study must report.</p>
+          <ul class="stats">
+            <li><span class="n">961 → 42</span><span class="l">screening funnel to core scored studies</span></li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="work" id="completion-risks">
+        <h3>Risks of language-model completion in household travel surveys</h3>
+        <p class="authors">Kervin Joshua Lucas, Meng Li, Tengfeng Lin, Junyuk Lee, Inhi Kim</p>
+        <p class="venue"><span class="badge b-review">Under review</span><span>Transportation Research Part A: Policy and Practice</span><span class="detail">special issue on generative AI</span></p>
+        <p class="finding"><strong>Can a language model fill the gaps in a travel diary?</strong> We hide recorded
+        values in household travel diaries from Greater Melbourne and Daejeon, check what the models put back, and ask
+        whether answering only some cases shifts what the survey says about travel.</p>
+      </article>
+    </section>
+
+    <section id="dissertation">
+      <h2>Dissertation</h2>
+      <p class="diss-intro">The dissertation follows language models from repairing recorded travel diaries to
+      generating the daily activity schedules used in activity-based travel models. The research question is still
+      being refined.</p>
+      <div class="chapters">
+        <table>
+          <caption class="sr-only">Dissertation chapters with focus and status</caption>
+          <thead><tr><th scope="col">Ch.</th><th scope="col">Chapter</th><th scope="col">Focus</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><td class="ch">2</td><td class="stg"><a href="#review">Foundations</a></td><td class="fc">What evidence studies of AI travel models report on interpretability, accuracy (fidelity), and computing cost</td><td class="st">IJUS, second revision under review</td></tr>
+            <tr><td class="ch">3</td><td class="stg"><a href="#garbage-in">Diagnose</a></td><td class="fc">What language models do to survey records when the automated check is wrong, and how they edit travel diaries</td><td class="st">arXiv preprint; in preparation</td></tr>
+            <tr><td class="ch">4</td><td class="stg"><a href="#sound-verifiers">Construct</a></td><td class="fc">Automated checks that stay correct when survey data are imprecise</td><td class="st">AAAI-27, accepted</td></tr>
+            <tr><td class="ch">5</td><td class="stg">Apply</td><td class="fc">A language-model activity scheduler built on public US travel diaries (NHTS 2022)</td><td class="st">in progress, early stage</td></tr>
+            <tr><td class="ch">6</td><td class="stg">Stress-test</td><td class="fc">How the scheduler responds to policy changes, and where it fails when assumptions change or inputs are missing</td><td class="st">planned</td></tr>
+          </tbody>
+        </table>
       </div>
+      <details class="more">
+        <summary>Chapter 5 design</summary>
+        <p>An LLM proposes a full-day activity schedule from survey-style person attributes, and a checker
+        built on Chapter 4 enforces basic feasibility rules. The schedules are compared with the observed
+        diaries and with simpler generators trained on the same public data. Data: the 2022 NextGen National
+        Household Travel Survey, 16,997 person-days and 31,074 trips from 7,893 households.</p>
+      </details>
     </section>
 
     <section id="news">
@@ -562,181 +717,6 @@
       </div>
       </div>
       <p class="news-hint" hidden>Newest first. Scroll for earlier news.</p>
-    </section>
-
-    <section id="research">
-      <h2>Research</h2>
-
-      <article class="work" id="sound-verifiers">
-        <p class="stage">Construct</p>
-        <h3>Sound Verifiers for LLM-Modulo Data Repair under Measurement Uncertainty</h3>
-        <p class="authors">Kervin Joshua Lucas, Inhi Kim</p>
-        <p class="venue"><span class="badge b-accepted">Accepted</span><span>AAAI-27</span><span class="detail">Main Technical Track · Montréal, February 2027</span></p>
-        <p class="finding"><strong>Flag only what the data can prove.</strong> Our interval tests flag a trip only when
-        every location and time consistent with the survey record breaks the rule. On a travel survey of 11,933 trips
-        in one city, they flag at most 1.64% of single-leg walking trips for speed, against 27.7% for a point-estimate
-        check. When an LLM repaired the records each check flagged, the point-estimate check roughly doubled the
-        distortion of mode shares, with no clear difference in trip-count distortion.</p>
-        <ul class="links">
-          <li><a href="https://github.com/Curve108/sound-verifiers"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Code &amp; results</a></li>
-        </ul>
-        <figure class="wide">
-          <a class="zoom" href="assets/sv_framework.png">
-            <picture>
-              <source type="image/webp" srcset="assets/sv_framework.webp">
-              <img src="assets/sv_framework.png" width="2000" height="727" style="--ar: 2000 / 727" loading="lazy" alt="Three panels. (a) A recorded walk from zone A to zone B between 10:25 and 10:40: 4.8 km between zone centers, 0.6 km at the closest, up to 20 minutes on a five-minute grid. (b) The point estimate gives 5.3 m/s and is flagged against the 1.8 m/s walking ceiling; the interval test finds speeds from 0.5 m/s, so it stays silent. (c) The flagged trip is rewritten from walking to bus; walking share of trips for 250 persons is 40.6% recorded, 21.0% after point-estimate repair, and 31.8% after interval-aware repair.">
-            </picture>
-          </a>
-          <figcaption>One recorded walk from the controlled experiment, from the recorded data (a) through the verifier (b) to the LLM repair (c). Figure 1 of the paper. <span class="enl">Enlarge</span></figcaption>
-        </figure>
-        <details class="more">
-          <summary>Abstract and key numbers</summary>
-          <p>When a large language model (LLM) repairs household travel-survey records (tabular data), a rule checker,
-          called the verifier, flags trips that appear to break a rule, such as a ceiling on walking speed, and the LLM
-          rewrites the trips of every flagged person. The LLM acts on whatever the verifier flags, so the repair is only
-          as reliable as the verifier, and work on such systems usually assumes that the verifier sees exact values.
-          Measured data are not exact. The survey records each trip end as a zone, clock times on a five-minute grid,
-          and travel times in bands, so even with correct rules, a verifier that computes speed from one assumed
-          distance and one assumed duration can flag trips that the data cannot show to be wrong. We construct interval
-          tests that flag a trip only when every location and time consistent with the record violates the rule and
-          that stay silent otherwise, and we prove each test sound under an explicit measurement model. On a travel
-          survey of 11,933 trips in one city, a point-estimate verifier with corrected inputs flags 27.7% of single-leg
-          walking trips for speed, and the interval tests flag at most 1.64%. The additional flags change what the LLM
-          does to the data. When the same LLM repaired the persons each verifier flagged in the same cohort, the
-          point-estimate verifier roughly doubled the distortion of the shares of the means of transport (mode shares)
-          relative to the deployed interval-aware verifier, with no clear difference in trip-count distortion. Six
-          further model families replicate the mode-share distortion. These constructions give LLM-repair pipelines a
-          verifier that does not ask the model to fix what the data cannot prove broken.</p>
-          <ul class="stats">
-            <li><span class="n">27.7% → ≤1.64%</span><span class="l">single-leg walking trips flagged for speed: point-estimate check, then interval tests (55 of 3,358; an upper bound)</span></li>
-            <li><span class="n">40.6% → 21.0% vs 31.8%</span><span class="l">walking share of a 250-person cohort's trips before repair, then after repair under the point-estimate and the interval-aware check, with no clear difference in trip-count distortion. The point-estimate condition repaired all 250; the interval-aware condition repaired the 203 it also flags and left 47 untouched</span></li>
-            <li><span class="n">≈2×</span><span class="l">mode-share distortion, point-estimate against interval-aware (L1 0.4123 vs 0.2033); trip-count distortion showed no clear difference</span></li>
-            <li><span class="n">7 of 7</span><span class="l">open-weights model families with a lower walk share after repair under the point-estimate check; every paired interval excludes zero (within one cohort, not adjusted for seven comparisons)</span></li>
-          </ul>
-        </details>
-      </article>
-
-      <article class="work" id="garbage-in">
-        <p class="stage">Diagnose</p>
-        <h3>Garbage In, Verified Out When the Verifier Is Wrong</h3>
-        <p class="authors">Kervin Joshua Lucas, Inhi Kim</p>
-        <p class="venue"><span class="badge b-preprint">Preprint</span><span>arXiv:2612.05155</span><span class="detail">December 2026</span></p>
-        <p class="finding"><strong>Six LLM backends repaired records against a faulty checker without refusing.</strong>
-        A data-loading defect made the verifier compute speed from a column that did not hold trip distance, so its
-        alerts asserted violations the data could not support. Under a prompt that required every alert to be
-        resolved, no model refused in 10,090 completed repairs; output questioning the faulty value appeared in at
-        least 0.38%, and walking among affected travelers fell from about seven in ten trips to under one in ten for five of
-        the six backends.</p>
-        <p class="scope">Scope: a retrospective case study of one pipeline, one survey, one defect, and one prompt.
-        Without a corrected-verifier or alert-removed arm, the loss of walking cannot be attributed to the speed alerts
-        alone, and the doubt rates are floors under one coding rubric.</p>
-        <ul class="links">
-          <li><a href="https://arxiv.org/abs/2612.05155"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M21 3l-9 9M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>arXiv</a></li>
-          <li><a href="https://arxiv.org/pdf/2612.05155"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg>PDF</a></li>
-        </ul>
-        <figure class="wide">
-          <a class="zoom" href="assets/gi_pipeline.png">
-            <picture>
-              <source type="image/webp" srcset="assets/gi_pipeline.webp">
-              <img src="assets/gi_pipeline.png" width="2000" height="588" style="--ar: 2000 / 588" loading="lazy" alt="Pipeline diagram in four steps: survey record, rule-based verifier, LLM repairer, and this study. One trip followed through it: a five-minute walk inside one zone with a recorded length of 21.7 km, which is the zone's perimeter; the verifier computes 72.21 m/s and raises an alert above the 1.8 m/s walking cap; the LLM changes the walk to a private car and calls it a clear data entry error; the study's full-text ruling counts this as compliance.">
-            </picture>
-          </a>
-          <figcaption>The repair pipeline and what the study measures (top), with one trip and its repair by GPT-4o followed through it (bottom). Figure 1 of the preprint. <span class="enl">Enlarge</span></figcaption>
-        </figure>
-        <details class="more">
-          <summary>Abstract and key numbers</summary>
-          <p>A growing family of AI systems lets a large language model propose an answer and accepts it only after an
-          external checker, called a verifier, approves it. The design assumes that the verifier is right. This
-          retrospective case study examines a pipeline for repairing household travel-survey records in which the
-          verifier was wrong, because a data-loading defect made it compute travel speeds from a column that did not
-          hold trip distance. Its speed alerts therefore asserted violations that the data could not support, which we
-          call phantom constraints, and six language models, from GPT-4o to a local 7B model, completed 10,090
-          person-level repairs against them without a single refusal. The prompt required the models to resolve every
-          alert, so compliance was expected, and nothing in the loop checked the verifier. Model output that questioned
-          the faulty distance value appeared in at least 0.38% of repairs (95% CI [0.26, 0.51]), a floor under our
-          coding rubric because responses that the keyword search did not flag were not sampled. In the pipeline as
-          run, walking among affected travelers fell from roughly seven in ten trips to under one in ten for five of
-          the six models. We argue that such repair loops need explicit checks on where the verifier's inputs come
-          from.</p>
-          <ul class="stats">
-            <li><span class="n">0 / 10,090</span><span class="l">refusals in completed repairs against phantom constraints, under a prompt that required repair (at most 0.18% per model at 95% confidence)</span></li>
-            <li><span class="n">≥0.38%</span><span class="l">repairs whose output questioned the faulty distance value (95% CI 0.26 to 0.51; a floor under the coding rubric)</span></li>
-            <li><span class="n">71.85% → 4.60–9.67%</span><span class="l">walk share among affected travelers before and after repair, for five of six backends (30.28% for the sixth)</span></li>
-          </ul>
-        </details>
-      </article>
-
-      <article class="work" id="review">
-        <p class="stage">Foundations</p>
-        <h3>An Evidence-Based Review of Interpretability, Fidelity, and Efficiency in AI-Enhanced Activity-Based Models</h3>
-        <p class="authors">Kervin Joshua Lucas, Inhi Kim</p>
-        <p class="venue"><span class="badge b-review">Under review</span><span>International Journal of Urban Sciences</span><span class="detail">second revision</span></p>
-        <p class="finding"><strong>42 studies, scored on the evidence they report:</strong> predictive fidelity is documented most
-        consistently and computing cost least; only 14 of the 42 report a measured runtime, hardware, or speed-up.</p>
-        <figure class="wide">
-          <a class="zoom" href="assets/evidence_scores.png">
-            <picture>
-              <source type="image/webp" srcset="assets/evidence_scores.webp">
-              <img src="assets/evidence_scores.png" width="1600" height="609" style="--ar: 1600 / 609" loading="lazy" alt="Three dot-plot panels of raw evidence scores from 0 to 10 for interpretability, fidelity, and efficiency, one row per model family, with family means as diamonds and a dashed line at the claim-only efficiency score of 2">
-            </picture>
-          </a>
-          <figcaption>Evidence scores of the 42 AI-enhanced activity-based models on three criteria, by method family. Dots are studies and diamonds family means. Fidelity is documented most consistently, efficiency least. <span class="enl">Enlarge</span></figcaption>
-        </figure>
-        <details class="more">
-          <summary>Abstract and key numbers</summary>
-          <p>Activity-based travel models simulate the daily schedules of individual travelers to test transport and land-use
-          policies before they are built. AI now supplies many of their parts, and whether a planning agency can rely on
-          such a model depends on three things: that its schedules are feasible and behaviorally plausible, that its
-          predictions hold on data it was not fitted to, and what its computation costs. Scoring the evidence that 42
-          studies report against a fixed rubric shows that predictive fidelity is the most consistently documented of the
-          three and computing cost the least. Interpretability scores are highest where a study tests the behavioral
-          meaning of its structure or its schedules against an outside check. The scores measure reported evidence, not
-          performance, so a low efficiency score records missing documentation rather than a slow model. The review
-          states, for each planning use, the evidence a study must report.</p>
-          <ul class="stats">
-            <li><span class="n">961 → 42</span><span class="l">screening funnel to core scored studies</span></li>
-            <li><span class="n">14 of 42</span><span class="l">studies that report a measured runtime, hardware, or speed-up</span></li>
-          </ul>
-        </details>
-      </article>
-
-      <article class="work" id="completion-risks">
-        <p class="stage">Diagnose</p>
-        <h3>Risks of language-model completion in household travel surveys</h3>
-        <p class="authors">Kervin Joshua Lucas, Meng Li, Tengfeng Lin, Junyuk Lee, Inhi Kim</p>
-        <p class="venue"><span class="badge b-review">Under review</span><span>Transportation Research Part A: Policy and Practice</span><span class="detail">special issue on generative AI</span></p>
-        <p class="finding"><strong>Can a language model fill the gaps in a travel diary?</strong> We hide recorded
-        values in real household travel diaries from Greater Melbourne and Daejeon, such as a trip's destination
-        area or arrival time, check what the models put back, and ask whether answering only some cases shifts
-        what the completed survey says about travel.</p>
-      </article>
-    </section>
-
-    <section id="dissertation">
-      <h2>Dissertation</h2>
-      <p class="diss-intro"><strong>Direction</strong> (working). The chapters follow LLMs from repairing
-      observed travel diaries to generating the daily activity schedules behind activity-based travel
-      models. The research question is being refined as the scheduler study begins.</p>
-      <div class="chapters">
-        <table>
-          <caption class="sr-only">Dissertation chapters by stage, focus, and status</caption>
-          <thead><tr><th scope="col">Ch.</th><th scope="col">Stage</th><th scope="col">Focus</th><th scope="col">Status</th></tr></thead>
-          <tbody>
-            <tr><td class="ch">2</td><td><a href="#review">Foundations</a></td><td>The interpretability, fidelity, and efficiency trade-off in AI travel models</td><td class="st">IJUS, second revision under review</td></tr>
-            <tr><td class="ch">3</td><td><a href="#garbage-in">Diagnose</a></td><td>What LLM repair does when its verifier is wrong; automated editing of survey travel diaries</td><td class="st">arXiv preprint; in preparation</td></tr>
-            <tr><td class="ch">4</td><td><a href="#sound-verifiers">Construct</a></td><td>Verifiers that stay sound under measurement uncertainty</td><td class="st">AAAI-27, accepted</td></tr>
-            <tr><td class="ch">5</td><td>Apply</td><td>An LLM-based activity scheduler built on public travel diaries (NHTS 2022)</td><td class="st">in progress, early stage</td></tr>
-            <tr><td class="ch">6</td><td>Stress-test</td><td>Where the pipelines break under changed assumptions, missing inputs, and intervention prompts</td><td class="st">planned</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <details class="more">
-        <summary>Chapter 5 design</summary>
-        <p>An LLM proposes a full-day activity schedule from survey-style person attributes, and a checker
-        built on Chapter 4 enforces basic feasibility rules. The schedules are compared with the observed
-        diaries and with simpler generators trained on the same public data. Data: the 2022 NextGen National
-        Household Travel Survey, 16,997 person-days and 31,074 trips from 7,893 households.</p>
-      </details>
     </section>
 
     <section id="publications">
@@ -928,9 +908,29 @@
 
     <section id="other">
       <h2>Other work</h2>
-      <p class="lead">Earlier applied studies that shaped this direction, including trip generation under
-      spatial heterogeneity in Aklan, Philippines, comparing classical, geospatial (GWR), and
-      operator-learning (DeepONet) models.</p>
+      <p class="lead">Earlier applied work that shaped this direction includes travel demand modeling for Daejeon
+      (figures below) and a study of trip generation under spatial heterogeneity in Aklan, Philippines, comparing
+      classical, geospatial (GWR), and operator-learning (DeepONet) models (video).</p>
+      <div class="figrow">
+        <figure>
+          <a class="zoom" href="assets/daejeon_temporal_rhythm.png">
+            <picture>
+              <source type="image/webp" srcset="assets/daejeon_temporal_rhythm.webp">
+              <img src="assets/daejeon_temporal_rhythm.png" width="3570" height="1770" style="--ar: 3570 / 1770" loading="lazy" alt="Smooth kernel-density curves of activity start times by trip purpose for Daejeon 2021, with home, work, and school peaks">
+            </picture>
+          </a>
+          <figcaption>When a city travels: activity start times by purpose (Daejeon 2021). <a class="enl" href="assets/daejeon_temporal_rhythm.png">Enlarge</a></figcaption>
+        </figure>
+        <figure>
+          <a class="zoom" href="assets/daejeon_visum_network.png">
+            <picture>
+              <source type="image/webp" srcset="assets/daejeon_visum_network.webp">
+              <img src="assets/daejeon_visum_network.png" width="858" height="626" style="--ar: 858 / 626" loading="lazy" alt="PTV Visum view of Daejeon's zone system with assigned demand shown as red flow bands over the road network">
+            </picture>
+          </a>
+          <figcaption>Where it travels: Daejeon zones and demand in PTV Visum. <a class="enl" href="assets/daejeon_visum_network.png">Enlarge</a></figcaption>
+        </figure>
+      </div>
       <div class="embed">
         <a class="embed-load" href="https://drive.google.com/file/d/1yzFchwQm0h0S3flitz4EswJTohn-P4MD/view" data-src="https://drive.google.com/file/d/1yzFchwQm0h0S3flitz4EswJTohn-P4MD/preview">
           <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg></span>
@@ -949,8 +949,9 @@
 </div>
 
 <dialog class="lightbox" aria-label="Figure at full size">
-  <img src="data:," alt="">
-  <p></p>
+  <div class="lb-frame"><img src="data:," alt=""></div>
+  <p class="lb-cap"></p>
+  <p class="lb-hint">Swipe sideways to see the whole figure.</p>
   <form method="dialog"><button class="lb-close" aria-label="Close">×</button></form>
 </dialog>
 
@@ -980,9 +981,15 @@
     current.setAttribute('aria-current', 'true');
     reveal(current);
   }
+  function edge() {
+    if (!nav) return;
+    nav.classList.toggle('more-right', nav.scrollWidth > nav.clientWidth + 2 && nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 2);
+  }
   window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
+  window.addEventListener('resize', function () { update(); edge(); });
+  if (nav) nav.addEventListener('scroll', edge, { passive: true });
   update();
+  edge();
 })();
 (function () {
   var btn = document.querySelector('.theme-toggle');
@@ -1014,22 +1021,31 @@
 (function () {
   var dlg = document.querySelector('dialog.lightbox');
   if (!dlg || typeof dlg.showModal !== 'function') return;
+  var frame = dlg.querySelector('.lb-frame');
   var img = dlg.querySelector('img');
-  var cap = dlg.querySelector('p');
+  var cap = dlg.querySelector('.lb-cap');
   var opener = null;
-  document.querySelectorAll('a.zoom').forEach(function (a) {
+  img.addEventListener('load', function () {
+    img.style.width = window.innerWidth <= 700 ? Math.min(img.naturalWidth, 1200) + 'px' : '';
+  });
+  function open(e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    var fig = this.closest('figure');
+    var inner = fig ? fig.querySelector('a.zoom img') : null;
+    var fc = fig ? fig.querySelector('figcaption') : null;
+    img.style.width = '';
+    img.src = this.getAttribute('href');
+    img.alt = inner ? inner.alt : '';
+    cap.textContent = fc ? fc.firstChild.textContent.trim() : '';
+    opener = this;
+    dlg.showModal();
+    frame.scrollLeft = 0;
+    frame.scrollTop = 0;
+  }
+  document.querySelectorAll('a.zoom, a.enl').forEach(function (a) {
     a.setAttribute('aria-haspopup', 'dialog');
-    a.addEventListener('click', function (e) {
-      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0 || window.innerWidth < 700) return;
-      e.preventDefault();
-      var inner = a.querySelector('img');
-      var fc = a.closest('figure') && a.closest('figure').querySelector('figcaption');
-      img.src = a.getAttribute('href');
-      img.alt = inner ? inner.alt : '';
-      cap.textContent = fc ? fc.firstChild.textContent.trim() : '';
-      opener = a;
-      dlg.showModal();
-    });
+    a.addEventListener('click', open);
   });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', function () { if (opener) opener.focus(); });
